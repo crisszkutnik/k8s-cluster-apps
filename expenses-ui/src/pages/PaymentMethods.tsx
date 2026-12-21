@@ -9,15 +9,15 @@ export function PaymentMethods() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-8">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold">Payment Methods</h1>
-          <p className="text-muted-foreground">Manage your payment methods</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Payment Methods</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Manage your payment methods</p>
         </div>
         <NewPaymentMethodModal onCreated={addPaymentMethod} />
       </div>
 
-      <div className="rounded-lg border border-slate-700 overflow-hidden">
+      <div className="rounded-lg border border-slate-700 overflow-x-auto">
         {paymentMethods.length === 0 ? (
           <div className="py-12 text-center text-muted-foreground">
             No payment methods yet. Add one to get started.

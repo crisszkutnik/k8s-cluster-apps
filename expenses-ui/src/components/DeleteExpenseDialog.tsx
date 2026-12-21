@@ -44,7 +44,7 @@ export function DeleteExpenseDialog({ expense, onExpenseDeleted }: DeleteExpense
       <Button
         variant="ghost"
         size="sm"
-        className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+        className="h-9 w-9 sm:h-8 sm:w-8 p-0 text-destructive hover:text-destructive"
         onClick={() => setOpen(true)}
         title="Delete expense"
       >

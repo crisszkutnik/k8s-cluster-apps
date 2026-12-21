@@ -109,7 +109,7 @@ export function CategoryFilterDropdown({
                 : "absolute right-0 mt-2"
             } ${
               isMobile ? "w-auto" : "w-96"
-            } bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-2xl z-50 p-4 max-h-[500px] flex flex-col`}
+            } bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-2xl z-50 p-4 max-h-[calc(100dvh-2rem)] flex flex-col`}
           >
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-700/50">
               <span className="text-lg font-semibold text-white">

@@ -260,7 +260,7 @@ export function ExpenseTables({
         </div>
       )}
 
-      <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
         <span className="text-sm text-gray-400">{rowCountLabel}</span>
         {data.length > 0 && (
           <div className="text-sm text-gray-500">

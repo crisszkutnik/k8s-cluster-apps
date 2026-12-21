@@ -157,14 +157,14 @@ export function Home() {
   }, [recurrent]);
 
   return (
-    <div className={`max-w-7xl mx-auto space-y-8 ${isMobile ? "px-4" : ""}`}>
+    <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
       <MissingRecurrentExpensesWarning
         missingExpenses={missingRecurrentExpenses}
         onAddExpense={handleAddMissingExpense}
       />
 
       <div className={`flex ${isMobile ? "flex-col gap-4" : "justify-between items-center"}`}>
-        <div>
+        <div className="min-w-0">
           <h1 className={`font-bold ${isMobile ? "text-2xl" : "text-3xl"} bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent`}>
             Dashboard
           </h1>
@@ -212,30 +212,30 @@ export function Home() {
         <div className={`${isMobile ? "grid grid-cols-2 gap-3" : "grid grid-cols-4 gap-4"}`}>
           <Card className="bg-slate-800 border-2 border-blue-600/50 rounded-lg">
             <Text className="text-gray-400 text-xs font-medium uppercase tracking-wider">Total</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-blue-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>ARS</span>
-              <span className={isMobile ? "text-lg" : ""}>{arsTotal.toLocaleString("es-AR")}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-blue-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>ARS</span>
+              <span className={isMobile ? "text-base" : ""}>{arsTotal.toLocaleString("es-AR")}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Monthly</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-blue-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>ARS</span>
-              <span className={isMobile ? "text-lg" : ""}>{arsMes.toLocaleString("es-AR")}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-blue-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>ARS</span>
+              <span className={isMobile ? "text-base" : ""}>{arsMes.toLocaleString("es-AR")}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Installments</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-blue-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>ARS</span>
-              <span className={isMobile ? "text-lg" : ""}>{arsCuotas.toLocaleString("es-AR")}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-blue-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>ARS</span>
+              <span className={isMobile ? "text-base" : ""}>{arsCuotas.toLocaleString("es-AR")}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Fixed</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-blue-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>ARS</span>
-              <span className={isMobile ? "text-lg" : ""}>{arsFijos.toLocaleString("es-AR")}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-blue-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>ARS</span>
+              <span className={isMobile ? "text-base" : ""}>{arsFijos.toLocaleString("es-AR")}</span>
             </Metric>
           </Card>
         </div>
@@ -245,30 +245,30 @@ export function Home() {
         <div className={`${isMobile ? "grid grid-cols-2 gap-3" : "grid grid-cols-4 gap-4"}`}>
           <Card className="bg-slate-800 border-2 border-emerald-600/50 rounded-lg">
             <Text className="text-gray-400 text-xs font-medium uppercase tracking-wider">Total</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>USD</span>
-              <span className={isMobile ? "text-lg" : ""}>{usdTotal.toFixed(2)}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>USD</span>
+              <span className={isMobile ? "text-base" : ""}>{usdTotal.toFixed(2)}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Monthly</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>USD</span>
-              <span className={isMobile ? "text-lg" : ""}>{usdMes.toFixed(2)}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>USD</span>
+              <span className={isMobile ? "text-base" : ""}>{usdMes.toFixed(2)}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Installments</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>USD</span>
-              <span className={isMobile ? "text-lg" : ""}>{usdCuotas.toFixed(2)}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>USD</span>
+              <span className={isMobile ? "text-base" : ""}>{usdCuotas.toFixed(2)}</span>
             </Metric>
           </Card>
           <Card className="bg-slate-800 border border-slate-700 rounded-lg">
             <Text className="text-gray-500 text-xs font-medium uppercase tracking-wider">Fixed</Text>
-            <Metric className={`text-white flex items-baseline gap-1.5 ${isMobile ? "text-xl" : ""}`}>
-              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-sm" : "text-base"}`}>USD</span>
-              <span className={isMobile ? "text-lg" : ""}>{usdFijos.toFixed(2)}</span>
+            <Metric className={`text-white flex flex-wrap items-baseline gap-1.5 min-w-0 ${isMobile ? "text-base" : ""}`}>
+              <span className={`text-emerald-400 font-semibold ${isMobile ? "text-xs" : "text-base"}`}>USD</span>
+              <span className={isMobile ? "text-base" : ""}>{usdFijos.toFixed(2)}</span>
             </Metric>
           </Card>
         </div>

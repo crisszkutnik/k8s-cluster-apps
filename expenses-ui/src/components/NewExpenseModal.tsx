@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, ArrowRightLeft } from "lucide-react";
+import { Plus, ArrowRightLeft, History, Loader2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -24,6 +24,8 @@ import {
   type NewExpensePayload,
 } from "../lib/service/insertData";
 import { toast } from "../lib/stores/toastStore";
+import { formatMonth, prevMonth } from "../lib/dateUtils";
+import { loadPreviousMonthRecurrentExpense } from "../lib/service/expensesService";
 
 type ExpenseType = "individual" | "recurrent" | "installment";
 type InstallmentAmountType = "total" | "perInstallment";
@@ -91,11 +93,16 @@ export function NewExpenseModal({
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fxRate, setFxRate] = useState<number>(0);
+  const [autofillCurrency, setAutofillCurrency] = useState<"ars" | "usd" | null>(null);
 
   const { categories } = useCategoryStore();
   const { subcategories } = useSubcategoryStore();
   const { paymentMethods } = usePaymentMethodStore();
   const { recurrentExpenses } = useRecurrentExpenseStore();
+
+  const autofillMonth = prevMonth(
+    (formData.date || new Date().toISOString()).slice(0, 7),
+  );
 
   // Derive options directly - no need for useMemo since these are simple transforms
   const recurrentOptions = recurrentExpenses.map((r) => ({
@@ -129,6 +136,7 @@ export function NewExpenseModal({
       setExpenseType("individual");
       setInstallmentAmountType("total");
       setErrors({});
+      setAutofillCurrency(null);
     } else if (defaultRecurrentExpenseId) {
       setExpenseType("recurrent");
       setSelectedRecurrentId(defaultRecurrentExpenseId);
@@ -324,15 +332,101 @@ export function NewExpenseModal({
     }
   };
 
+  const handleAutofillFromLastMonth = async (currency: "ars" | "usd") => {
+    if (!selectedRecurrentId) return;
+
+    setAutofillCurrency(currency);
+    try {
+      const [previousResult, resolvedRate] = await Promise.all([
+        loadPreviousMonthRecurrentExpense(selectedRecurrentId, formData.date),
+        fxRate > 0
+          ? Promise.resolve(fxRate)
+          : loadInsertData()
+              .then((data) => data.usdArsFx)
+              .catch(() => 0),
+      ]);
+
+      if (resolvedRate > 0 && resolvedRate !== fxRate) {
+        setFxRate(resolvedRate);
+      }
+
+      const { expense: previousExpense, month } = previousResult;
+      if (!previousExpense) {
+        toast.warning(
+          "No expense found for last month",
+          `There is no expense recorded for this recurrent expense in ${formatMonth(month)}.`,
+        );
+        return;
+      }
+
+      const previousArs = previousExpense.arsAmount ?? 0;
+      const previousUsd = previousExpense.usdAmount ?? 0;
+
+      let arsAmount: string;
+      let usdAmount: string;
+
+      if (currency === "ars") {
+        if (previousArs <= 0) {
+          toast.warning(
+            "No ARS amount found",
+            `The expense from ${formatMonth(month)} has no ARS amount to autofill.`,
+          );
+          return;
+        }
+        arsAmount = previousArs.toString();
+        usdAmount =
+          resolvedRate > 0
+            ? (previousArs / resolvedRate).toFixed(2)
+            : previousUsd.toFixed(2);
+      } else {
+        if (previousUsd <= 0) {
+          toast.warning(
+            "No USD amount found",
+            `The expense from ${formatMonth(month)} has no USD amount to autofill.`,
+          );
+          return;
+        }
+        usdAmount = previousUsd.toString();
+        arsAmount =
+          resolvedRate > 0
+            ? (previousUsd * resolvedRate).toFixed(2)
+            : previousArs.toFixed(2);
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        description: previousExpense.description,
+        paymentMethodId: previousExpense.paymentMethodId,
+        categoryId: previousExpense.categoryId,
+        subcategoryId: previousExpense.subcategoryId ?? "",
+        arsAmount,
+        usdAmount,
+      }));
+      setErrors({});
+      toast.success(
+        "Autofilled from last month",
+        `Values loaded from ${formatMonth(month)}'s expense.`,
+      );
+    } catch (error) {
+      console.error("Failed to autofill from last month:", error);
+      toast.error(
+        "Failed to autofill",
+        "Could not load last month's expense. Please try again.",
+      );
+    } finally {
+      setAutofillCurrency(null);
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className={compact ? "gap-2" : "w-full gap-2"}>
+        <Button className={compact ? "gap-2 w-full sm:w-auto" : "w-full gap-2"}>
           <Plus size={18} />
           New expense
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>New Expense</DialogTitle>
           <DialogDescription>
@@ -343,42 +437,45 @@ export function NewExpenseModal({
           {/* Expense Type Selection */}
           <div className="space-y-3">
             <Label>Expense Type</Label>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
+                aria-pressed={expenseType === "individual"}
                 onClick={() => handleExpenseTypeChange("individual")}
                 className={cn(
-                  "flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all",
+                  "min-h-10 px-2 py-2 rounded-full text-xs font-medium transition-all whitespace-normal leading-tight",
                   expenseType === "individual"
                     ? "bg-muted text-foreground border border-muted-foreground/40"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted/60 border border-transparent"
                 )}
               >
-                Individual Expense
+                Individual
               </button>
               <button
                 type="button"
+                aria-pressed={expenseType === "recurrent"}
                 onClick={() => handleExpenseTypeChange("recurrent")}
                 className={cn(
-                  "flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all",
+                  "min-h-10 px-2 py-2 rounded-full text-xs font-medium transition-all whitespace-normal leading-tight",
                   expenseType === "recurrent"
                     ? "bg-muted text-foreground border border-muted-foreground/40"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted/60 border border-transparent"
                 )}
               >
-                Recurrent Expense
+                Recurrent
               </button>
               <button
                 type="button"
+                aria-pressed={expenseType === "installment"}
                 onClick={() => handleExpenseTypeChange("installment")}
                 className={cn(
-                  "flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all",
+                  "min-h-10 px-2 py-2 rounded-full text-xs font-medium transition-all whitespace-normal leading-tight",
                   expenseType === "installment"
                     ? "bg-muted text-foreground border border-muted-foreground/40"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted/60 border border-transparent"
                 )}
               >
-                Installment Expense
+                Installment
               </button>
             </div>
           </div>
@@ -417,6 +514,45 @@ export function NewExpenseModal({
             </div>
           )}
 
+          {expenseType === "recurrent" && selectedRecurrentId && (
+            <div className="space-y-2 rounded-lg border border-border bg-muted/30 p-3">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <History size={15} />
+                <span>Autofill from last month</span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Copies the values from {formatMonth(autofillMonth)}. Choose which
+                amount to keep; the other is calculated with the FX rate.
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => handleAutofillFromLastMonth("ars")}
+                  disabled={autofillCurrency !== null}
+                >
+                  {autofillCurrency === "ars" ? (
+                    <Loader2 size={15} className="animate-spin" />
+                  ) : null}
+                  Use ARS
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => handleAutofillFromLastMonth("usd")}
+                  disabled={autofillCurrency !== null}
+                >
+                  {autofillCurrency === "usd" ? (
+                    <Loader2 size={15} className="animate-spin" />
+                  ) : null}
+                  Use USD
+                </Button>
+              </div>
+            </div>
+          )}
+
           {/* Description */}
           <div className="space-y-2">
             <Label htmlFor="description">
@@ -437,12 +573,13 @@ export function NewExpenseModal({
           {expenseType === "installment" && (
             <div className="space-y-2">
               <Label>Amount Type</Label>
-              <div className="flex gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
+                  aria-pressed={installmentAmountType === "total"}
                   onClick={() => setInstallmentAmountType("total")}
                   className={cn(
-                    "flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all",
+                    "min-h-10 px-3 py-2 rounded-full text-xs font-medium transition-all whitespace-normal leading-tight",
                     installmentAmountType === "total"
                       ? "bg-muted text-foreground border border-muted-foreground/40"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted/60 border border-transparent"
@@ -452,9 +589,10 @@ export function NewExpenseModal({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={installmentAmountType === "perInstallment"}
                   onClick={() => setInstallmentAmountType("perInstallment")}
                   className={cn(
-                    "flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all",
+                    "min-h-10 px-3 py-2 rounded-full text-xs font-medium transition-all whitespace-normal leading-tight",
                     installmentAmountType === "perInstallment"
                       ? "bg-muted text-foreground border border-muted-foreground/40"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted/60 border border-transparent"
@@ -468,7 +606,7 @@ export function NewExpenseModal({
 
           {/* Amounts */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <Label>
                 Amounts
                 {expenseType === "installment" && (
@@ -484,11 +622,11 @@ export function NewExpenseModal({
                   step="0.01"
                   value={fxRate}
                   onChange={(e) => setFxRate(parseFloat(e.target.value) || 0)}
-                  className="w-24 h-7 text-sm"
+                  className="w-24 h-8 sm:h-7 text-sm"
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Label htmlFor="arsAmount" className="flex-1">
@@ -498,7 +636,7 @@ export function NewExpenseModal({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-7 w-7 p-0"
+                    className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                     onClick={convertArsToUsd}
                     disabled={!formData.arsAmount || fxRate === 0}
                     title="Convert ARS to USD"
@@ -522,7 +660,7 @@ export function NewExpenseModal({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-7 w-7 p-0"
+                    className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                     onClick={convertUsdToArs}
                     disabled={!formData.usdAmount || fxRate === 0}
                     title="Convert USD to ARS"

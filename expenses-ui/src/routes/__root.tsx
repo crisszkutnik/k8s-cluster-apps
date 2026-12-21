@@ -24,12 +24,12 @@ function RootComponent() {
     <>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <TremorProvider>
-          <div className="flex w-screen h-screen relative">
+          <div className="flex w-full h-dvh relative overflow-hidden">
             {/* Mobile menu button */}
             {isMobile && (
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="fixed top-4 left-4 z-50 p-2 bg-slate-800 rounded-md border border-slate-700 hover:bg-slate-700 transition-colors"
+                className="fixed top-3 left-3 z-50 flex h-10 w-10 items-center justify-center p-2 bg-slate-800 text-slate-100 rounded-md border border-slate-700 hover:bg-slate-700 transition-colors"
                 aria-label={sidebarOpen ? "Close menu" : "Open menu"}
               >
                 {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
@@ -46,17 +46,17 @@ function RootComponent() {
             <div
               className={`${
                 isMobile
-                  ? `fixed left-0 top-0 h-full z-40 transition-transform duration-300 ${
+                  ? `fixed left-0 top-0 h-dvh z-40 transition-transform duration-300 ${
                       sidebarOpen ? "translate-x-0" : "-translate-x-full"
                     }`
-                  : ""
+                  : "h-full"
               }`}
             >
               <Sidebar onNavigate={() => isMobile && setSidebarOpen(false)} />
             </div>
 
             {/* Main content */}
-            <main className={`flex-1 overflow-auto ${isMobile ? "p-4 pt-16" : "p-8"}`}>
+            <main className={`flex-1 min-w-0 w-full overflow-y-auto overflow-x-hidden ${isMobile ? "p-3 pt-16 pb-8" : "p-8"}`}>
               <Outlet />
             </main>
           </div>

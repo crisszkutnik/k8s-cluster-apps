@@ -55,7 +55,7 @@ export function NewPaymentMethodModal({ onCreated }: NewPaymentMethodModalProps)
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Button onClick={handleOpen} className="flex items-center gap-2">
+      <Button onClick={handleOpen} className="flex items-center gap-2 w-full sm:w-auto">
         <Plus size={16} />
         Add Payment Method
       </Button>

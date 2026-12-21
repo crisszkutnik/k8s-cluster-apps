@@ -120,10 +120,10 @@ export function CategoryDetail() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+    <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
       <div className="flex flex-col gap-4">
-      <div className="flex justify-between items-start">
-        <div className="space-y-1">
+      <div className="flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-start">
+        <div className="space-y-1 min-w-0">
           <Link
             to={ROUTES.CATEGORIES}
             className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -131,17 +131,17 @@ export function CategoryDetail() {
             <PrevIcon size={16} />
             Categories
           </Link>
-          <h1 className="text-3xl font-bold">{category?.name ?? "Category"}</h1>
-          <p className="text-muted-foreground">All expenses in this category</p>
+          <h1 className="text-2xl sm:text-3xl font-bold break-words">{category?.name ?? "Category"}</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">All expenses in this category</p>
         </div>
 
-        <div className="flex items-center gap-3 pt-6">
-          <div className="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-1">
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:w-auto lg:justify-end lg:pt-6">
+          <div className="flex w-full items-center bg-slate-900 border border-slate-700 rounded-lg p-1 sm:w-auto">
             {(["all", "monthly", "yearly"] as DateView[]).map((v) => (
               <button
                 key={v}
                 onClick={() => handleViewChange(v)}
-                className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+                className={`flex-1 sm:flex-none min-h-10 px-4 py-2 rounded text-sm font-medium transition-colors ${
                   view === v ? "bg-blue-600 text-white" : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -151,12 +151,13 @@ export function CategoryDetail() {
           </div>
 
           {view === "monthly" && (
-            <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+            <div className="flex w-full items-center justify-between gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 sm:w-auto sm:justify-start">
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0"
+                className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                 onClick={() => handleMonthChange(prevMonth(selectedMonth))}
+                aria-label="Previous month"
               >
                 <ChevronLeft size={16} />
               </Button>
@@ -167,8 +168,9 @@ export function CategoryDetail() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0"
+                className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                 onClick={() => handleMonthChange(nextMonth(selectedMonth))}
+                aria-label="Next month"
               >
                 <ChevronRight size={16} />
               </Button>
@@ -176,12 +178,13 @@ export function CategoryDetail() {
           )}
 
           {view === "yearly" && (
-            <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+            <div className="flex w-full items-center justify-between gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 sm:w-auto sm:justify-start">
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0"
+                className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                 onClick={() => handleYearChange(selectedYear - 1)}
+                aria-label="Previous year"
               >
                 <ChevronLeft size={16} />
               </Button>
@@ -192,8 +195,9 @@ export function CategoryDetail() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0"
+                className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                 onClick={() => handleYearChange(selectedYear + 1)}
+                aria-label="Next year"
               >
                 <ChevronRight size={16} />
               </Button>
@@ -206,7 +210,7 @@ export function CategoryDetail() {
       </div>
 
         {subcategories.length > 0 && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <span className="text-xs text-muted-foreground">Subcategory:</span>
             <Combobox
               options={subcategoryOptions}
@@ -215,29 +219,29 @@ export function CategoryDetail() {
               placeholder="All"
               searchPlaceholder="Search subcategories..."
               emptyText="No subcategories found."
-              className="w-52"
+              className="w-full sm:w-52"
             />
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="bg-slate-900 border border-slate-800 rounded-lg p-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Total ARS</p>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-xl sm:text-2xl font-bold text-white break-words">
             {totalArs > 0 ? `$${totalArs.toLocaleString("es-AR")}` : "—"}
           </p>
         </div>
-        <div className="bg-slate-900 border border-slate-800 rounded-lg p-5">
+        <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 sm:p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Total USD</p>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-xl sm:text-2xl font-bold text-white break-words">
             {totalUsd > 0 ? `U$D ${totalUsd.toFixed(2)}` : "—"}
           </p>
         </div>
       </div>
 
       {hasSubcategoryData && (
-        <div className="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <div className="bg-slate-900 border border-slate-800 rounded-lg overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-700">

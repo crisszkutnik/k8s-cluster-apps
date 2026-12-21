@@ -1,5 +1,24 @@
 import axios from "axios";
 import type { Expense } from "../types";
+import { prevMonth } from "../dateUtils";
+
+export async function loadPreviousMonthRecurrentExpense(
+  recurrentExpenseId: string,
+  referenceDate: string,
+): Promise<{ expense: Expense | null; month: string }> {
+  const referenceMonth = referenceDate
+    ? referenceDate.slice(0, 7)
+    : new Date().toISOString().slice(0, 7);
+  const month = prevMonth(referenceMonth);
+  const expenses = await loadExpenses(month);
+  const matching = expenses
+    .filter((expense) => expense.recurrentExpenseId === recurrentExpenseId)
+    .sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+
+  return { expense: matching[0] ?? null, month };
+}
 
 export async function loadExpenses(month?: string) {
   let startDate: string;

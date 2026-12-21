@@ -126,10 +126,10 @@ export function CategoryExpenseChart({ expenses, view }: CategoryExpenseChartPro
 
   return (
     <Card className="bg-slate-900 border border-slate-800 rounded-lg">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <Title>Expense progression ({groupingLabel})</Title>
         {hasArs && hasUsd && (
-          <div className="flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5">
+          <div className="flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 shrink-0">
             {(["ars", "usd"] as Currency[]).map((c) => (
               <button
                 key={c}

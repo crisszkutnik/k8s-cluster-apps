@@ -64,7 +64,7 @@ function Toast({ toast, onClose }: ToastProps) {
   return (
     <div
       className={cn(
-        "flex items-start gap-3 p-4 rounded-lg border shadow-lg transition-all duration-200 min-w-[320px] max-w-[420px] z-[999]",
+        "flex items-start gap-3 rounded-lg border p-4 shadow-lg transition-all duration-200 w-full sm:min-w-[320px] sm:max-w-[420px] z-[999]",
         config.className,
         isVisible && !isLeaving
           ? "opacity-100 translate-x-0"
@@ -86,7 +86,7 @@ function Toast({ toast, onClose }: ToastProps) {
         onMouseDown={stopPropagation}
         onKeyDown={stopPropagation}
         className={cn(
-          "shrink-0 p-1 transition-colors -mr-1 -mt-1 bg-transparent border-none",
+          "flex h-8 w-8 shrink-0 items-center justify-center rounded-md p-1 transition-colors -mr-1 -mt-1 bg-transparent border-none",
           config.closeClassName
         )}
         aria-label="Close notification"
@@ -103,9 +103,9 @@ export function ToastContainer() {
   if (toasts.length === 0) return null;
 
   return createPortal(
-    <div className="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
+    <div className="fixed bottom-4 left-4 right-4 z-[9999] flex flex-col items-end gap-2 pointer-events-none sm:left-auto">
       {toasts.map((toast) => (
-        <div key={toast.id} className="pointer-events-auto">
+        <div key={toast.id} className="pointer-events-auto w-full sm:w-auto">
           <Toast toast={toast} onClose={() => removeToast(toast.id)} />
         </div>
       ))}

@@ -14,15 +14,15 @@ export function Categories() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-8">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold">Categories</h1>
-          <p className="text-muted-foreground">Manage your categories</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Categories</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Manage your categories</p>
         </div>
         <NewCategoryModal onCreated={addCategory} />
       </div>
 
-      <div className="rounded-lg border border-slate-700 overflow-hidden">
+      <div className="rounded-lg border border-slate-700 overflow-x-auto">
         {categories.length === 0 ? (
           <div className="py-12 text-center text-muted-foreground">
             No categories yet. Add one to get started.
@@ -50,11 +50,12 @@ export function Categories() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-8 w-8 p-0"
+                        className="h-9 w-9 sm:h-8 sm:w-8 p-0"
                         onClick={() =>
                           navigate({ to: ROUTES.CATEGORY_DETAIL, params: { id: category.id } })
                         }
                         title="View expenses"
+                        aria-label="View expenses"
                       >
                         <ChevronRight size={16} />
                       </Button>

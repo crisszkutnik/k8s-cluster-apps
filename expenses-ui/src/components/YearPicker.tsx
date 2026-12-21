@@ -40,7 +40,7 @@ export function YearPicker({ currentYear }: YearPickerProps) {
   const years = Array.from({ length: 12 }, (_, i) => decadeStart + i - 1);
 
   return (
-    <div className="relative w-full">
+    <div className="relative">
       <Button
         variant="outline"
         onClick={() => setIsOpen(!isOpen)}
@@ -57,14 +57,15 @@ export function YearPicker({ currentYear }: YearPickerProps) {
             className="fixed inset-0 z-40 bg-black/50"
             onClick={() => setIsOpen(false)}
           />
-          <div className={`${isMobile ? "fixed inset-x-4 top-1/2 -translate-y-1/2" : "absolute right-0 mt-2"} w-${isMobile ? "auto" : "72"} bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-2xl z-50 p-4`}>
+          <div className={`${isMobile ? "fixed inset-x-4 top-1/2 -translate-y-1/2 max-h-[calc(100dvh-2rem)] overflow-y-auto" : "absolute right-0 mt-2 w-72"} bg-slate-900/95 backdrop-blur-sm border border-slate-700 rounded-lg shadow-2xl z-50 p-4`}>
             {/* Decade Navigation */}
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-700/50">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handlePreviousDecade}
-                className="p-2 h-8 w-8 hover:bg-blue-600 hover:border-blue-600 transition-all"
+                className="p-2 h-10 w-10 sm:h-8 sm:w-8 hover:bg-blue-600 hover:border-blue-600 transition-all"
+                aria-label="Previous decade"
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
@@ -75,7 +76,8 @@ export function YearPicker({ currentYear }: YearPickerProps) {
                 variant="outline"
                 size="sm"
                 onClick={handleNextDecade}
-                className="p-2 h-8 w-8 hover:bg-blue-600 hover:border-blue-600 transition-all"
+                className="p-2 h-10 w-10 sm:h-8 sm:w-8 hover:bg-blue-600 hover:border-blue-600 transition-all"
+                aria-label="Next decade"
               >
                 <ChevronRight className="w-4 h-4" />
               </Button>

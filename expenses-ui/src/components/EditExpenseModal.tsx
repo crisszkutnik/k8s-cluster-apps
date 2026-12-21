@@ -214,13 +214,13 @@ export function EditExpenseModal({ expense, onExpenseUpdated }: EditExpenseModal
       <Button
         variant="ghost"
         size="sm"
-        className="h-8 w-8 p-0"
+        className="h-9 w-9 sm:h-8 sm:w-8 p-0"
         onClick={() => setOpen(true)}
         title="Edit expense"
       >
         <Pencil size={16} />
       </Button>
-      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Edit Expense</DialogTitle>
           <DialogDescription>
@@ -245,7 +245,7 @@ export function EditExpenseModal({ expense, onExpenseUpdated }: EditExpenseModal
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <Label>Amounts</Label>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span>FX Rate:</span>
@@ -254,11 +254,11 @@ export function EditExpenseModal({ expense, onExpenseUpdated }: EditExpenseModal
                   step="0.01"
                   value={fxRate}
                   onChange={(e) => setFxRate(parseFloat(e.target.value) || 0)}
-                  className="w-24 h-7 text-sm"
+                  className="w-24 h-8 sm:h-7 text-sm"
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Label htmlFor="arsAmount" className="flex-1">ARS Amount</Label>
@@ -266,7 +266,7 @@ export function EditExpenseModal({ expense, onExpenseUpdated }: EditExpenseModal
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-7 w-7 p-0"
+                    className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                     onClick={convertArsToUsd}
                     disabled={!formData.arsAmount || fxRate === 0}
                     title="Convert ARS to USD"
@@ -290,7 +290,7 @@ export function EditExpenseModal({ expense, onExpenseUpdated }: EditExpenseModal
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-7 w-7 p-0"
+                    className="h-9 w-9 sm:h-7 sm:w-7 p-0"
                     onClick={convertUsdToArs}
                     disabled={!formData.usdAmount || fxRate === 0}
                     title="Convert USD to ARS"
